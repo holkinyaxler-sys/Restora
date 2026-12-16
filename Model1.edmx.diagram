@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1462c89aa0254b54a7eaf87f5224db7a" Name="Diagram1">
+        <EntityTypeShape EntityType="RestoraDBModel.Categories" Width="1.5" PointX="6" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.DiningTables" Width="1.5" PointX="3" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.Dishes" Width="1.5" PointX="8.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.DishIngredients" Width="1.5" PointX="10.5" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.Employees" Width="1.5" PointX="5.25" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.Ingredients" Width="1.5" PointX="8.25" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.OrderItems" Width="1.5" PointX="10.5" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.Orders" Width="1.5" PointX="8.25" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.OrderStatuses" Width="1.5" PointX="6" PointY="16.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.Payments" Width="1.5" PointX="10.5" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.Reservations" Width="1.5" PointX="5.25" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.ReservationStatuses" Width="1.5" PointX="3" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.Reviews" Width="1.5" PointX="5.25" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.Roles" Width="1.5" PointX="0.75" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.TableStatuses" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RestoraDBModel.Users" Width="1.5" PointX="3" PointY="9.625" IsExpanded="true" />
+        <AssociationConnector Association="RestoraDBModel.FK__Dishes__Category__6E01572D" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__DiningTab__Statu__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__Reservati__Table__656C112C" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__DishIngre__DishI__0D7A0286" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__OrderItem__DishI__7F2BE32F" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__Reviews__DishId__1332DBDC" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__DishIngre__Ingre__0E6E26BF" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__Employees__UserI__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__OrderItem__Order__7E37BEF6" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__Orders__StatusId__797309D9" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__Orders__UserId__778AC167" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__Payments__OrderI__03F0984C" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__Reservati__Statu__6754599E" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__Reservati__UserI__6477ECF3" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__Reviews__UserId__123EB7A3" ManuallyRouted="false" />
+        <AssociationConnector Association="RestoraDBModel.FK__Users__RoleId__4F7CD00D" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
