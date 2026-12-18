@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="Хранилище RestoraDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище RestoraDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="Categories">
           <Key>
             <PropertyRef Name="CategoryId" />
@@ -140,6 +140,16 @@
           <Property Name="RoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RoleName" Type="nvarchar" MaxLength="40" Nullable="false" />
         </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
         <EntityType Name="TableStatuses">
           <Key>
             <PropertyRef Name="StatusId" />
@@ -160,7 +170,7 @@
           <Property Name="IsActive" Type="bit" Nullable="false" />
           <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
         </EntityType>
-        <Association Name="FK__DiningTab__Statu__5DCAEF64">
+        <Association Name="FK__DiningTab__Statu__37A5467C">
           <End Role="TableStatuses" Type="Self.TableStatuses" Multiplicity="1" />
           <End Role="DiningTables" Type="Self.DiningTables" Multiplicity="*" />
           <ReferentialConstraint>
@@ -172,7 +182,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Dishes__Category__6E01572D">
+        <Association Name="FK__Dishes__Category__47DBAE45">
           <End Role="Categories" Type="Self.Categories" Multiplicity="1" />
           <End Role="Dishes" Type="Self.Dishes" Multiplicity="*" />
           <ReferentialConstraint>
@@ -184,7 +194,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__DishIngre__DishI__0D7A0286">
+        <Association Name="FK__DishIngre__DishI__6754599E">
           <End Role="Dishes" Type="Self.Dishes" Multiplicity="1" />
           <End Role="DishIngredients" Type="Self.DishIngredients" Multiplicity="*" />
           <ReferentialConstraint>
@@ -196,7 +206,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__DishIngre__Ingre__0E6E26BF">
+        <Association Name="FK__DishIngre__Ingre__68487DD7">
           <End Role="Ingredients" Type="Self.Ingredients" Multiplicity="1" />
           <End Role="DishIngredients" Type="Self.DishIngredients" Multiplicity="*" />
           <ReferentialConstraint>
@@ -208,7 +218,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Employees__UserI__5535A963">
+        <Association Name="FK__Employees__UserI__2F10007B">
           <End Role="Users" Type="Self.Users" Multiplicity="1" />
           <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
           <ReferentialConstraint>
@@ -220,7 +230,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__OrderItem__DishI__7F2BE32F">
+        <Association Name="FK__OrderItem__DishI__59063A47">
           <End Role="Dishes" Type="Self.Dishes" Multiplicity="1" />
           <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
           <ReferentialConstraint>
@@ -232,7 +242,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__OrderItem__Order__7E37BEF6">
+        <Association Name="FK__OrderItem__Order__5812160E">
           <End Role="Orders" Type="Self.Orders" Multiplicity="1" />
           <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
           <ReferentialConstraint>
@@ -244,7 +254,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Orders__StatusId__797309D9">
+        <Association Name="FK__Orders__StatusId__534D60F1">
           <End Role="OrderStatuses" Type="Self.OrderStatuses" Multiplicity="1" />
           <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
           <ReferentialConstraint>
@@ -256,7 +266,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Orders__UserId__778AC167">
+        <Association Name="FK__Orders__UserId__5165187F">
           <End Role="Users" Type="Self.Users" Multiplicity="1" />
           <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
           <ReferentialConstraint>
@@ -268,7 +278,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Payments__OrderI__03F0984C">
+        <Association Name="FK__Payments__OrderI__5DCAEF64">
           <End Role="Orders" Type="Self.Orders" Multiplicity="1" />
           <End Role="Payments" Type="Self.Payments" Multiplicity="*" />
           <ReferentialConstraint>
@@ -280,7 +290,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Reservati__Statu__6754599E">
+        <Association Name="FK__Reservati__Statu__412EB0B6">
           <End Role="ReservationStatuses" Type="Self.ReservationStatuses" Multiplicity="1" />
           <End Role="Reservations" Type="Self.Reservations" Multiplicity="*" />
           <ReferentialConstraint>
@@ -292,7 +302,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Reservati__Table__656C112C">
+        <Association Name="FK__Reservati__Table__3F466844">
           <End Role="DiningTables" Type="Self.DiningTables" Multiplicity="1" />
           <End Role="Reservations" Type="Self.Reservations" Multiplicity="*" />
           <ReferentialConstraint>
@@ -304,7 +314,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Reservati__UserI__6477ECF3">
+        <Association Name="FK__Reservati__UserI__3E52440B">
           <End Role="Users" Type="Self.Users" Multiplicity="1" />
           <End Role="Reservations" Type="Self.Reservations" Multiplicity="*" />
           <ReferentialConstraint>
@@ -316,7 +326,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Reviews__DishId__1332DBDC">
+        <Association Name="FK__Reviews__DishId__6D0D32F4">
           <End Role="Dishes" Type="Self.Dishes" Multiplicity="1" />
           <End Role="Reviews" Type="Self.Reviews" Multiplicity="*" />
           <ReferentialConstraint>
@@ -328,7 +338,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Reviews__UserId__123EB7A3">
+        <Association Name="FK__Reviews__UserId__6C190EBB">
           <End Role="Users" Type="Self.Users" Multiplicity="1" />
           <End Role="Reviews" Type="Self.Reviews" Multiplicity="*" />
           <ReferentialConstraint>
@@ -340,7 +350,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Users__RoleId__4F7CD00D">
+        <Association Name="FK__Users__RoleId__29572725">
           <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
           <End Role="Users" Type="Self.Users" Multiplicity="*" />
           <ReferentialConstraint>
@@ -367,74 +377,76 @@
           <EntitySet Name="ReservationStatuses" EntityType="Self.ReservationStatuses" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Reviews" EntityType="Self.Reviews" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TableStatuses" EntityType="Self.TableStatuses" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK__DiningTab__Statu__5DCAEF64" Association="Self.FK__DiningTab__Statu__5DCAEF64">
+          <AssociationSet Name="FK__DiningTab__Statu__37A5467C" Association="Self.FK__DiningTab__Statu__37A5467C">
             <End Role="TableStatuses" EntitySet="TableStatuses" />
             <End Role="DiningTables" EntitySet="DiningTables" />
           </AssociationSet>
-          <AssociationSet Name="FK__Dishes__Category__6E01572D" Association="Self.FK__Dishes__Category__6E01572D">
+          <AssociationSet Name="FK__Dishes__Category__47DBAE45" Association="Self.FK__Dishes__Category__47DBAE45">
             <End Role="Categories" EntitySet="Categories" />
             <End Role="Dishes" EntitySet="Dishes" />
           </AssociationSet>
-          <AssociationSet Name="FK__DishIngre__DishI__0D7A0286" Association="Self.FK__DishIngre__DishI__0D7A0286">
+          <AssociationSet Name="FK__DishIngre__DishI__6754599E" Association="Self.FK__DishIngre__DishI__6754599E">
             <End Role="Dishes" EntitySet="Dishes" />
             <End Role="DishIngredients" EntitySet="DishIngredients" />
           </AssociationSet>
-          <AssociationSet Name="FK__DishIngre__Ingre__0E6E26BF" Association="Self.FK__DishIngre__Ingre__0E6E26BF">
+          <AssociationSet Name="FK__DishIngre__Ingre__68487DD7" Association="Self.FK__DishIngre__Ingre__68487DD7">
             <End Role="Ingredients" EntitySet="Ingredients" />
             <End Role="DishIngredients" EntitySet="DishIngredients" />
           </AssociationSet>
-          <AssociationSet Name="FK__Employees__UserI__5535A963" Association="Self.FK__Employees__UserI__5535A963">
+          <AssociationSet Name="FK__Employees__UserI__2F10007B" Association="Self.FK__Employees__UserI__2F10007B">
             <End Role="Users" EntitySet="Users" />
             <End Role="Employees" EntitySet="Employees" />
           </AssociationSet>
-          <AssociationSet Name="FK__OrderItem__DishI__7F2BE32F" Association="Self.FK__OrderItem__DishI__7F2BE32F">
+          <AssociationSet Name="FK__OrderItem__DishI__59063A47" Association="Self.FK__OrderItem__DishI__59063A47">
             <End Role="Dishes" EntitySet="Dishes" />
             <End Role="OrderItems" EntitySet="OrderItems" />
           </AssociationSet>
-          <AssociationSet Name="FK__OrderItem__Order__7E37BEF6" Association="Self.FK__OrderItem__Order__7E37BEF6">
+          <AssociationSet Name="FK__OrderItem__Order__5812160E" Association="Self.FK__OrderItem__Order__5812160E">
             <End Role="Orders" EntitySet="Orders" />
             <End Role="OrderItems" EntitySet="OrderItems" />
           </AssociationSet>
-          <AssociationSet Name="FK__Orders__StatusId__797309D9" Association="Self.FK__Orders__StatusId__797309D9">
+          <AssociationSet Name="FK__Orders__StatusId__534D60F1" Association="Self.FK__Orders__StatusId__534D60F1">
             <End Role="OrderStatuses" EntitySet="OrderStatuses" />
             <End Role="Orders" EntitySet="Orders" />
           </AssociationSet>
-          <AssociationSet Name="FK__Orders__UserId__778AC167" Association="Self.FK__Orders__UserId__778AC167">
+          <AssociationSet Name="FK__Orders__UserId__5165187F" Association="Self.FK__Orders__UserId__5165187F">
             <End Role="Users" EntitySet="Users" />
             <End Role="Orders" EntitySet="Orders" />
           </AssociationSet>
-          <AssociationSet Name="FK__Payments__OrderI__03F0984C" Association="Self.FK__Payments__OrderI__03F0984C">
+          <AssociationSet Name="FK__Payments__OrderI__5DCAEF64" Association="Self.FK__Payments__OrderI__5DCAEF64">
             <End Role="Orders" EntitySet="Orders" />
             <End Role="Payments" EntitySet="Payments" />
           </AssociationSet>
-          <AssociationSet Name="FK__Reservati__Statu__6754599E" Association="Self.FK__Reservati__Statu__6754599E">
+          <AssociationSet Name="FK__Reservati__Statu__412EB0B6" Association="Self.FK__Reservati__Statu__412EB0B6">
             <End Role="ReservationStatuses" EntitySet="ReservationStatuses" />
             <End Role="Reservations" EntitySet="Reservations" />
           </AssociationSet>
-          <AssociationSet Name="FK__Reservati__Table__656C112C" Association="Self.FK__Reservati__Table__656C112C">
+          <AssociationSet Name="FK__Reservati__Table__3F466844" Association="Self.FK__Reservati__Table__3F466844">
             <End Role="DiningTables" EntitySet="DiningTables" />
             <End Role="Reservations" EntitySet="Reservations" />
           </AssociationSet>
-          <AssociationSet Name="FK__Reservati__UserI__6477ECF3" Association="Self.FK__Reservati__UserI__6477ECF3">
+          <AssociationSet Name="FK__Reservati__UserI__3E52440B" Association="Self.FK__Reservati__UserI__3E52440B">
             <End Role="Users" EntitySet="Users" />
             <End Role="Reservations" EntitySet="Reservations" />
           </AssociationSet>
-          <AssociationSet Name="FK__Reviews__DishId__1332DBDC" Association="Self.FK__Reviews__DishId__1332DBDC">
+          <AssociationSet Name="FK__Reviews__DishId__6D0D32F4" Association="Self.FK__Reviews__DishId__6D0D32F4">
             <End Role="Dishes" EntitySet="Dishes" />
             <End Role="Reviews" EntitySet="Reviews" />
           </AssociationSet>
-          <AssociationSet Name="FK__Reviews__UserId__123EB7A3" Association="Self.FK__Reviews__UserId__123EB7A3">
+          <AssociationSet Name="FK__Reviews__UserId__6C190EBB" Association="Self.FK__Reviews__UserId__6C190EBB">
             <End Role="Users" EntitySet="Users" />
             <End Role="Reviews" EntitySet="Reviews" />
           </AssociationSet>
-          <AssociationSet Name="FK__Users__RoleId__4F7CD00D" Association="Self.FK__Users__RoleId__4F7CD00D">
+          <AssociationSet Name="FK__Users__RoleId__29572725" Association="Self.FK__Users__RoleId__29572725">
             <End Role="Roles" EntitySet="Roles" />
             <End Role="Users" EntitySet="Users" />
           </AssociationSet>
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="RestoraDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -444,7 +456,7 @@
           </Key>
           <Property Name="CategoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="CategoryName" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Dishes" Relationship="Self.FK__Dishes__Category__6E01572D" FromRole="Categories" ToRole="Dishes" />
+          <NavigationProperty Name="Dishes" Relationship="Self.FK__Dishes__Category__47DBAE45" FromRole="Categories" ToRole="Dishes" />
         </EntityType>
         <EntityType Name="DiningTables">
           <Key>
@@ -455,8 +467,8 @@
           <Property Name="Capacity" Type="Int32" Nullable="false" />
           <Property Name="StatusId" Type="Int32" Nullable="false" />
           <Property Name="IsActive" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="TableStatuses" Relationship="Self.FK__DiningTab__Statu__5DCAEF64" FromRole="DiningTables" ToRole="TableStatuses" />
-          <NavigationProperty Name="Reservations" Relationship="Self.FK__Reservati__Table__656C112C" FromRole="DiningTables" ToRole="Reservations" />
+          <NavigationProperty Name="TableStatuses" Relationship="Self.FK__DiningTab__Statu__37A5467C" FromRole="DiningTables" ToRole="TableStatuses" />
+          <NavigationProperty Name="Reservations" Relationship="Self.FK__Reservati__Table__3F466844" FromRole="DiningTables" ToRole="Reservations" />
         </EntityType>
         <EntityType Name="Dishes">
           <Key>
@@ -470,10 +482,10 @@
           <Property Name="DiscountPercent" Type="Int32" Nullable="false" />
           <Property Name="ImagePath" Type="String" MaxLength="260" FixedLength="false" Unicode="true" />
           <Property Name="IsAvailable" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="Categories" Relationship="Self.FK__Dishes__Category__6E01572D" FromRole="Dishes" ToRole="Categories" />
-          <NavigationProperty Name="DishIngredients" Relationship="Self.FK__DishIngre__DishI__0D7A0286" FromRole="Dishes" ToRole="DishIngredients" />
-          <NavigationProperty Name="OrderItems" Relationship="Self.FK__OrderItem__DishI__7F2BE32F" FromRole="Dishes" ToRole="OrderItems" />
-          <NavigationProperty Name="Reviews" Relationship="Self.FK__Reviews__DishId__1332DBDC" FromRole="Dishes" ToRole="Reviews" />
+          <NavigationProperty Name="Categories" Relationship="Self.FK__Dishes__Category__47DBAE45" FromRole="Dishes" ToRole="Categories" />
+          <NavigationProperty Name="DishIngredients" Relationship="Self.FK__DishIngre__DishI__6754599E" FromRole="Dishes" ToRole="DishIngredients" />
+          <NavigationProperty Name="OrderItems" Relationship="Self.FK__OrderItem__DishI__59063A47" FromRole="Dishes" ToRole="OrderItems" />
+          <NavigationProperty Name="Reviews" Relationship="Self.FK__Reviews__DishId__6D0D32F4" FromRole="Dishes" ToRole="Reviews" />
         </EntityType>
         <EntityType Name="DishIngredients">
           <Key>
@@ -483,8 +495,8 @@
           <Property Name="DishId" Type="Int32" Nullable="false" />
           <Property Name="IngredientId" Type="Int32" Nullable="false" />
           <Property Name="Quantity" Type="Decimal" Precision="12" Scale="3" Nullable="false" />
-          <NavigationProperty Name="Dishes" Relationship="Self.FK__DishIngre__DishI__0D7A0286" FromRole="DishIngredients" ToRole="Dishes" />
-          <NavigationProperty Name="Ingredients" Relationship="Self.FK__DishIngre__Ingre__0E6E26BF" FromRole="DishIngredients" ToRole="Ingredients" />
+          <NavigationProperty Name="Dishes" Relationship="Self.FK__DishIngre__DishI__6754599E" FromRole="DishIngredients" ToRole="Dishes" />
+          <NavigationProperty Name="Ingredients" Relationship="Self.FK__DishIngre__Ingre__68487DD7" FromRole="DishIngredients" ToRole="Ingredients" />
         </EntityType>
         <EntityType Name="Employees">
           <Key>
@@ -494,7 +506,7 @@
           <Property Name="UserId" Type="Int32" Nullable="false" />
           <Property Name="Position" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="HireDate" Type="DateTime" Precision="0" />
-          <NavigationProperty Name="Users" Relationship="Self.FK__Employees__UserI__5535A963" FromRole="Employees" ToRole="Users" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__Employees__UserI__2F10007B" FromRole="Employees" ToRole="Users" />
         </EntityType>
         <EntityType Name="Ingredients">
           <Key>
@@ -504,7 +516,7 @@
           <Property Name="IngredientName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Unit" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="StockQuantity" Type="Decimal" Precision="12" Scale="3" Nullable="false" />
-          <NavigationProperty Name="DishIngredients" Relationship="Self.FK__DishIngre__Ingre__0E6E26BF" FromRole="Ingredients" ToRole="DishIngredients" />
+          <NavigationProperty Name="DishIngredients" Relationship="Self.FK__DishIngre__Ingre__68487DD7" FromRole="Ingredients" ToRole="DishIngredients" />
         </EntityType>
         <EntityType Name="OrderItems">
           <Key>
@@ -515,8 +527,8 @@
           <Property Name="DishId" Type="Int32" Nullable="false" />
           <Property Name="Quantity" Type="Int32" Nullable="false" />
           <Property Name="UnitPrice" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
-          <NavigationProperty Name="Dishes" Relationship="Self.FK__OrderItem__DishI__7F2BE32F" FromRole="OrderItems" ToRole="Dishes" />
-          <NavigationProperty Name="Orders" Relationship="Self.FK__OrderItem__Order__7E37BEF6" FromRole="OrderItems" ToRole="Orders" />
+          <NavigationProperty Name="Dishes" Relationship="Self.FK__OrderItem__DishI__59063A47" FromRole="OrderItems" ToRole="Dishes" />
+          <NavigationProperty Name="Orders" Relationship="Self.FK__OrderItem__Order__5812160E" FromRole="OrderItems" ToRole="Orders" />
         </EntityType>
         <EntityType Name="Orders">
           <Key>
@@ -528,10 +540,10 @@
           <Property Name="StatusId" Type="Int32" Nullable="false" />
           <Property Name="TotalAmount" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
           <Property Name="OrderType" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="OrderItems" Relationship="Self.FK__OrderItem__Order__7E37BEF6" FromRole="Orders" ToRole="OrderItems" />
-          <NavigationProperty Name="OrderStatuses" Relationship="Self.FK__Orders__StatusId__797309D9" FromRole="Orders" ToRole="OrderStatuses" />
-          <NavigationProperty Name="Users" Relationship="Self.FK__Orders__UserId__778AC167" FromRole="Orders" ToRole="Users" />
-          <NavigationProperty Name="Payments" Relationship="Self.FK__Payments__OrderI__03F0984C" FromRole="Orders" ToRole="Payments" />
+          <NavigationProperty Name="OrderItems" Relationship="Self.FK__OrderItem__Order__5812160E" FromRole="Orders" ToRole="OrderItems" />
+          <NavigationProperty Name="OrderStatuses" Relationship="Self.FK__Orders__StatusId__534D60F1" FromRole="Orders" ToRole="OrderStatuses" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__Orders__UserId__5165187F" FromRole="Orders" ToRole="Users" />
+          <NavigationProperty Name="Payments" Relationship="Self.FK__Payments__OrderI__5DCAEF64" FromRole="Orders" ToRole="Payments" />
         </EntityType>
         <EntityType Name="OrderStatuses">
           <Key>
@@ -539,7 +551,7 @@
           </Key>
           <Property Name="StatusId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="StatusName" Type="String" MaxLength="40" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Orders" Relationship="Self.FK__Orders__StatusId__797309D9" FromRole="OrderStatuses" ToRole="Orders" />
+          <NavigationProperty Name="Orders" Relationship="Self.FK__Orders__StatusId__534D60F1" FromRole="OrderStatuses" ToRole="Orders" />
         </EntityType>
         <EntityType Name="Payments">
           <Key>
@@ -551,7 +563,7 @@
           <Property Name="Amount" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
           <Property Name="PaymentMethod" Type="String" MaxLength="40" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="IsPaid" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="Orders" Relationship="Self.FK__Payments__OrderI__03F0984C" FromRole="Payments" ToRole="Orders" />
+          <NavigationProperty Name="Orders" Relationship="Self.FK__Payments__OrderI__5DCAEF64" FromRole="Payments" ToRole="Orders" />
         </EntityType>
         <EntityType Name="Reservations">
           <Key>
@@ -566,9 +578,9 @@
           <Property Name="StatusId" Type="Int32" Nullable="false" />
           <Property Name="Comment" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
           <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
-          <NavigationProperty Name="DiningTables" Relationship="Self.FK__Reservati__Table__656C112C" FromRole="Reservations" ToRole="DiningTables" />
-          <NavigationProperty Name="ReservationStatuses" Relationship="Self.FK__Reservati__Statu__6754599E" FromRole="Reservations" ToRole="ReservationStatuses" />
-          <NavigationProperty Name="Users" Relationship="Self.FK__Reservati__UserI__6477ECF3" FromRole="Reservations" ToRole="Users" />
+          <NavigationProperty Name="DiningTables" Relationship="Self.FK__Reservati__Table__3F466844" FromRole="Reservations" ToRole="DiningTables" />
+          <NavigationProperty Name="ReservationStatuses" Relationship="Self.FK__Reservati__Statu__412EB0B6" FromRole="Reservations" ToRole="ReservationStatuses" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__Reservati__UserI__3E52440B" FromRole="Reservations" ToRole="Users" />
         </EntityType>
         <EntityType Name="ReservationStatuses">
           <Key>
@@ -576,7 +588,7 @@
           </Key>
           <Property Name="StatusId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="StatusName" Type="String" MaxLength="40" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Reservations" Relationship="Self.FK__Reservati__Statu__6754599E" FromRole="ReservationStatuses" ToRole="Reservations" />
+          <NavigationProperty Name="Reservations" Relationship="Self.FK__Reservati__Statu__412EB0B6" FromRole="ReservationStatuses" ToRole="Reservations" />
         </EntityType>
         <EntityType Name="Reviews">
           <Key>
@@ -588,8 +600,8 @@
           <Property Name="Rating" Type="Int32" Nullable="false" />
           <Property Name="ReviewText" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
-          <NavigationProperty Name="Dishes" Relationship="Self.FK__Reviews__DishId__1332DBDC" FromRole="Reviews" ToRole="Dishes" />
-          <NavigationProperty Name="Users" Relationship="Self.FK__Reviews__UserId__123EB7A3" FromRole="Reviews" ToRole="Users" />
+          <NavigationProperty Name="Dishes" Relationship="Self.FK__Reviews__DishId__6D0D32F4" FromRole="Reviews" ToRole="Dishes" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__Reviews__UserId__6C190EBB" FromRole="Reviews" ToRole="Users" />
         </EntityType>
         <EntityType Name="Roles">
           <Key>
@@ -597,7 +609,17 @@
           </Key>
           <Property Name="RoleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="RoleName" Type="String" MaxLength="40" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Users" Relationship="Self.FK__Users__RoleId__4F7CD00D" FromRole="Roles" ToRole="Users" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__Users__RoleId__29572725" FromRole="Roles" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
         </EntityType>
         <EntityType Name="TableStatuses">
           <Key>
@@ -605,7 +627,7 @@
           </Key>
           <Property Name="StatusId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="StatusName" Type="String" MaxLength="40" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="DiningTables" Relationship="Self.FK__DiningTab__Statu__5DCAEF64" FromRole="TableStatuses" ToRole="DiningTables" />
+          <NavigationProperty Name="DiningTables" Relationship="Self.FK__DiningTab__Statu__37A5467C" FromRole="TableStatuses" ToRole="DiningTables" />
         </EntityType>
         <EntityType Name="Users">
           <Key>
@@ -619,13 +641,13 @@
           <Property Name="PasswordHash" Type="String" MaxLength="64" FixedLength="true" Unicode="false" Nullable="false" />
           <Property Name="IsActive" Type="Boolean" Nullable="false" />
           <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
-          <NavigationProperty Name="Employees" Relationship="Self.FK__Employees__UserI__5535A963" FromRole="Users" ToRole="Employees" />
-          <NavigationProperty Name="Orders" Relationship="Self.FK__Orders__UserId__778AC167" FromRole="Users" ToRole="Orders" />
-          <NavigationProperty Name="Reservations" Relationship="Self.FK__Reservati__UserI__6477ECF3" FromRole="Users" ToRole="Reservations" />
-          <NavigationProperty Name="Reviews" Relationship="Self.FK__Reviews__UserId__123EB7A3" FromRole="Users" ToRole="Reviews" />
-          <NavigationProperty Name="Roles" Relationship="Self.FK__Users__RoleId__4F7CD00D" FromRole="Users" ToRole="Roles" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK__Employees__UserI__2F10007B" FromRole="Users" ToRole="Employees" />
+          <NavigationProperty Name="Orders" Relationship="Self.FK__Orders__UserId__5165187F" FromRole="Users" ToRole="Orders" />
+          <NavigationProperty Name="Reservations" Relationship="Self.FK__Reservati__UserI__3E52440B" FromRole="Users" ToRole="Reservations" />
+          <NavigationProperty Name="Reviews" Relationship="Self.FK__Reviews__UserId__6C190EBB" FromRole="Users" ToRole="Reviews" />
+          <NavigationProperty Name="Roles" Relationship="Self.FK__Users__RoleId__29572725" FromRole="Users" ToRole="Roles" />
         </EntityType>
-        <Association Name="FK__Dishes__Category__6E01572D">
+        <Association Name="FK__Dishes__Category__47DBAE45">
           <End Role="Categories" Type="Self.Categories" Multiplicity="1" />
           <End Role="Dishes" Type="Self.Dishes" Multiplicity="*" />
           <ReferentialConstraint>
@@ -637,7 +659,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__DiningTab__Statu__5DCAEF64">
+        <Association Name="FK__DiningTab__Statu__37A5467C">
           <End Role="TableStatuses" Type="Self.TableStatuses" Multiplicity="1" />
           <End Role="DiningTables" Type="Self.DiningTables" Multiplicity="*" />
           <ReferentialConstraint>
@@ -649,7 +671,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Reservati__Table__656C112C">
+        <Association Name="FK__Reservati__Table__3F466844">
           <End Role="DiningTables" Type="Self.DiningTables" Multiplicity="1" />
           <End Role="Reservations" Type="Self.Reservations" Multiplicity="*" />
           <ReferentialConstraint>
@@ -661,7 +683,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__DishIngre__DishI__0D7A0286">
+        <Association Name="FK__DishIngre__DishI__6754599E">
           <End Role="Dishes" Type="Self.Dishes" Multiplicity="1" />
           <End Role="DishIngredients" Type="Self.DishIngredients" Multiplicity="*" />
           <ReferentialConstraint>
@@ -673,7 +695,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__OrderItem__DishI__7F2BE32F">
+        <Association Name="FK__OrderItem__DishI__59063A47">
           <End Role="Dishes" Type="Self.Dishes" Multiplicity="1" />
           <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
           <ReferentialConstraint>
@@ -685,7 +707,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Reviews__DishId__1332DBDC">
+        <Association Name="FK__Reviews__DishId__6D0D32F4">
           <End Role="Dishes" Type="Self.Dishes" Multiplicity="1" />
           <End Role="Reviews" Type="Self.Reviews" Multiplicity="*" />
           <ReferentialConstraint>
@@ -697,7 +719,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__DishIngre__Ingre__0E6E26BF">
+        <Association Name="FK__DishIngre__Ingre__68487DD7">
           <End Role="Ingredients" Type="Self.Ingredients" Multiplicity="1" />
           <End Role="DishIngredients" Type="Self.DishIngredients" Multiplicity="*" />
           <ReferentialConstraint>
@@ -709,7 +731,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Employees__UserI__5535A963">
+        <Association Name="FK__Employees__UserI__2F10007B">
           <End Role="Users" Type="Self.Users" Multiplicity="1" />
           <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
           <ReferentialConstraint>
@@ -721,7 +743,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__OrderItem__Order__7E37BEF6">
+        <Association Name="FK__OrderItem__Order__5812160E">
           <End Role="Orders" Type="Self.Orders" Multiplicity="1" />
           <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
           <ReferentialConstraint>
@@ -733,7 +755,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Orders__StatusId__797309D9">
+        <Association Name="FK__Orders__StatusId__534D60F1">
           <End Role="OrderStatuses" Type="Self.OrderStatuses" Multiplicity="1" />
           <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
           <ReferentialConstraint>
@@ -745,7 +767,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Orders__UserId__778AC167">
+        <Association Name="FK__Orders__UserId__5165187F">
           <End Role="Users" Type="Self.Users" Multiplicity="1" />
           <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
           <ReferentialConstraint>
@@ -757,7 +779,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Payments__OrderI__03F0984C">
+        <Association Name="FK__Payments__OrderI__5DCAEF64">
           <End Role="Orders" Type="Self.Orders" Multiplicity="1" />
           <End Role="Payments" Type="Self.Payments" Multiplicity="*" />
           <ReferentialConstraint>
@@ -769,7 +791,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Reservati__Statu__6754599E">
+        <Association Name="FK__Reservati__Statu__412EB0B6">
           <End Role="ReservationStatuses" Type="Self.ReservationStatuses" Multiplicity="1" />
           <End Role="Reservations" Type="Self.Reservations" Multiplicity="*" />
           <ReferentialConstraint>
@@ -781,7 +803,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Reservati__UserI__6477ECF3">
+        <Association Name="FK__Reservati__UserI__3E52440B">
           <End Role="Users" Type="Self.Users" Multiplicity="1" />
           <End Role="Reservations" Type="Self.Reservations" Multiplicity="*" />
           <ReferentialConstraint>
@@ -793,7 +815,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Reviews__UserId__123EB7A3">
+        <Association Name="FK__Reviews__UserId__6C190EBB">
           <End Role="Users" Type="Self.Users" Multiplicity="1" />
           <End Role="Reviews" Type="Self.Reviews" Multiplicity="*" />
           <ReferentialConstraint>
@@ -805,7 +827,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Users__RoleId__4F7CD00D">
+        <Association Name="FK__Users__RoleId__29572725">
           <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
           <End Role="Users" Type="Self.Users" Multiplicity="*" />
           <ReferentialConstraint>
@@ -817,7 +839,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="RestoraDBEntities1" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="RestoraDBEntities3" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Categories" EntityType="Self.Categories" />
           <EntitySet Name="DiningTables" EntityType="Self.DiningTables" />
           <EntitySet Name="Dishes" EntityType="Self.Dishes" />
@@ -832,69 +854,70 @@
           <EntitySet Name="ReservationStatuses" EntityType="Self.ReservationStatuses" />
           <EntitySet Name="Reviews" EntityType="Self.Reviews" />
           <EntitySet Name="Roles" EntityType="Self.Roles" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
           <EntitySet Name="TableStatuses" EntityType="Self.TableStatuses" />
           <EntitySet Name="Users" EntityType="Self.Users" />
-          <AssociationSet Name="FK__Dishes__Category__6E01572D" Association="Self.FK__Dishes__Category__6E01572D">
+          <AssociationSet Name="FK__Dishes__Category__47DBAE45" Association="Self.FK__Dishes__Category__47DBAE45">
             <End Role="Categories" EntitySet="Categories" />
             <End Role="Dishes" EntitySet="Dishes" />
           </AssociationSet>
-          <AssociationSet Name="FK__DiningTab__Statu__5DCAEF64" Association="Self.FK__DiningTab__Statu__5DCAEF64">
+          <AssociationSet Name="FK__DiningTab__Statu__37A5467C" Association="Self.FK__DiningTab__Statu__37A5467C">
             <End Role="TableStatuses" EntitySet="TableStatuses" />
             <End Role="DiningTables" EntitySet="DiningTables" />
           </AssociationSet>
-          <AssociationSet Name="FK__Reservati__Table__656C112C" Association="Self.FK__Reservati__Table__656C112C">
+          <AssociationSet Name="FK__Reservati__Table__3F466844" Association="Self.FK__Reservati__Table__3F466844">
             <End Role="DiningTables" EntitySet="DiningTables" />
             <End Role="Reservations" EntitySet="Reservations" />
           </AssociationSet>
-          <AssociationSet Name="FK__DishIngre__DishI__0D7A0286" Association="Self.FK__DishIngre__DishI__0D7A0286">
+          <AssociationSet Name="FK__DishIngre__DishI__6754599E" Association="Self.FK__DishIngre__DishI__6754599E">
             <End Role="Dishes" EntitySet="Dishes" />
             <End Role="DishIngredients" EntitySet="DishIngredients" />
           </AssociationSet>
-          <AssociationSet Name="FK__OrderItem__DishI__7F2BE32F" Association="Self.FK__OrderItem__DishI__7F2BE32F">
+          <AssociationSet Name="FK__OrderItem__DishI__59063A47" Association="Self.FK__OrderItem__DishI__59063A47">
             <End Role="Dishes" EntitySet="Dishes" />
             <End Role="OrderItems" EntitySet="OrderItems" />
           </AssociationSet>
-          <AssociationSet Name="FK__Reviews__DishId__1332DBDC" Association="Self.FK__Reviews__DishId__1332DBDC">
+          <AssociationSet Name="FK__Reviews__DishId__6D0D32F4" Association="Self.FK__Reviews__DishId__6D0D32F4">
             <End Role="Dishes" EntitySet="Dishes" />
             <End Role="Reviews" EntitySet="Reviews" />
           </AssociationSet>
-          <AssociationSet Name="FK__DishIngre__Ingre__0E6E26BF" Association="Self.FK__DishIngre__Ingre__0E6E26BF">
+          <AssociationSet Name="FK__DishIngre__Ingre__68487DD7" Association="Self.FK__DishIngre__Ingre__68487DD7">
             <End Role="Ingredients" EntitySet="Ingredients" />
             <End Role="DishIngredients" EntitySet="DishIngredients" />
           </AssociationSet>
-          <AssociationSet Name="FK__Employees__UserI__5535A963" Association="Self.FK__Employees__UserI__5535A963">
+          <AssociationSet Name="FK__Employees__UserI__2F10007B" Association="Self.FK__Employees__UserI__2F10007B">
             <End Role="Users" EntitySet="Users" />
             <End Role="Employees" EntitySet="Employees" />
           </AssociationSet>
-          <AssociationSet Name="FK__OrderItem__Order__7E37BEF6" Association="Self.FK__OrderItem__Order__7E37BEF6">
+          <AssociationSet Name="FK__OrderItem__Order__5812160E" Association="Self.FK__OrderItem__Order__5812160E">
             <End Role="Orders" EntitySet="Orders" />
             <End Role="OrderItems" EntitySet="OrderItems" />
           </AssociationSet>
-          <AssociationSet Name="FK__Orders__StatusId__797309D9" Association="Self.FK__Orders__StatusId__797309D9">
+          <AssociationSet Name="FK__Orders__StatusId__534D60F1" Association="Self.FK__Orders__StatusId__534D60F1">
             <End Role="OrderStatuses" EntitySet="OrderStatuses" />
             <End Role="Orders" EntitySet="Orders" />
           </AssociationSet>
-          <AssociationSet Name="FK__Orders__UserId__778AC167" Association="Self.FK__Orders__UserId__778AC167">
+          <AssociationSet Name="FK__Orders__UserId__5165187F" Association="Self.FK__Orders__UserId__5165187F">
             <End Role="Users" EntitySet="Users" />
             <End Role="Orders" EntitySet="Orders" />
           </AssociationSet>
-          <AssociationSet Name="FK__Payments__OrderI__03F0984C" Association="Self.FK__Payments__OrderI__03F0984C">
+          <AssociationSet Name="FK__Payments__OrderI__5DCAEF64" Association="Self.FK__Payments__OrderI__5DCAEF64">
             <End Role="Orders" EntitySet="Orders" />
             <End Role="Payments" EntitySet="Payments" />
           </AssociationSet>
-          <AssociationSet Name="FK__Reservati__Statu__6754599E" Association="Self.FK__Reservati__Statu__6754599E">
+          <AssociationSet Name="FK__Reservati__Statu__412EB0B6" Association="Self.FK__Reservati__Statu__412EB0B6">
             <End Role="ReservationStatuses" EntitySet="ReservationStatuses" />
             <End Role="Reservations" EntitySet="Reservations" />
           </AssociationSet>
-          <AssociationSet Name="FK__Reservati__UserI__6477ECF3" Association="Self.FK__Reservati__UserI__6477ECF3">
+          <AssociationSet Name="FK__Reservati__UserI__3E52440B" Association="Self.FK__Reservati__UserI__3E52440B">
             <End Role="Users" EntitySet="Users" />
             <End Role="Reservations" EntitySet="Reservations" />
           </AssociationSet>
-          <AssociationSet Name="FK__Reviews__UserId__123EB7A3" Association="Self.FK__Reviews__UserId__123EB7A3">
+          <AssociationSet Name="FK__Reviews__UserId__6C190EBB" Association="Self.FK__Reviews__UserId__6C190EBB">
             <End Role="Users" EntitySet="Users" />
             <End Role="Reviews" EntitySet="Reviews" />
           </AssociationSet>
-          <AssociationSet Name="FK__Users__RoleId__4F7CD00D" Association="Self.FK__Users__RoleId__4F7CD00D">
+          <AssociationSet Name="FK__Users__RoleId__29572725" Association="Self.FK__Users__RoleId__29572725">
             <End Role="Roles" EntitySet="Roles" />
             <End Role="Users" EntitySet="Users" />
           </AssociationSet>
@@ -904,7 +927,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище RestoraDBModelContainer" CdmEntityContainer="RestoraDBEntities1">
+        <EntityContainerMapping StorageEntityContainer="Хранилище RestoraDBModelContainer" CdmEntityContainer="RestoraDBEntities3">
           <EntitySetMapping Name="Categories">
             <EntityTypeMapping TypeName="RestoraDBModel.Categories">
               <MappingFragment StoreEntitySet="Categories">
@@ -1050,6 +1073,17 @@
               <MappingFragment StoreEntitySet="Roles">
                 <ScalarProperty Name="RoleId" ColumnName="RoleId" />
                 <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="RestoraDBModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

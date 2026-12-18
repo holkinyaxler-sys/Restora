@@ -13,10 +13,10 @@ namespace Restora
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class RestoraDBEntities1 : DbContext
+    public partial class RestoraDBEntities3 : DbContext
     {
-        public RestoraDBEntities1()
-            : base("name=RestoraDBEntities1")
+        public RestoraDBEntities3()
+            : base("name=RestoraDBEntities3")
         {
         }
     
@@ -39,6 +39,7 @@ namespace Restora
         public virtual DbSet<ReservationStatuses> ReservationStatuses { get; set; }
         public virtual DbSet<Reviews> Reviews { get; set; }
         public virtual DbSet<Roles> Roles { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<TableStatuses> TableStatuses { get; set; }
         public virtual DbSet<Users> Users { get; set; }
     }
